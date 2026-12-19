@@ -67,7 +67,21 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public void setCoefficient(int n, double c) {
-		// TODO (Question 2): implement
+		int currentDegree = this.getDegree();
+
+		if (n <= currentDegree) {
+			this.coefficients[n] = c;
+		} 
+
+		else if (n > currentDegree) {
+			double[] newCoefficients = new double[n + 1];
+			System.arraycopy(this.coefficients, 0, newCoefficients, 0, this.coefficients.length);
+			this.coefficients = newCoefficients;
+			this.coefficients[n] = c;
+		} 
+
+		this.coefficients = trimTrailingZeros(this.coefficients);
+
 	}
 
 	/*
