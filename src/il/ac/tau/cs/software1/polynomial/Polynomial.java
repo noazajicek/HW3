@@ -1,17 +1,23 @@
 package il.ac.tau.cs.software1.polynomial;
+import java.util.Arrays;
+
 
 /*
  * A polynomial with real coefficients: p(x) = a0 + a1*x + a2*x^2 + ... + an*x^n
  */
+
+//arrays only are allowed
+//A method that returns a polynomial creates a new one
 public class Polynomial {
 
-	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
+	double[] coefficients; // coefficients[i] is the coefficient of x^i
 
 	/*
 	 * Creates the zero polynomial: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.coefficients = new double[1];
+		this.coefficients[0] = 0.0;
 	}
 
 	/*
@@ -22,16 +28,23 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
-	}
+		double [] trim_coefficient = trimTrailingZeros(coefficients);
+		this.coefficients = trim_coefficient;
+		}
 
+	protected double[] trimTrailingZeros(double[] coefficients) {
+		int degree = coefficients.length - 1;
+		while (degree > 0 && coefficients[degree] == 0.0) {
+			degree--;
+		}
+		return Arrays.copyOf(coefficients, degree + 1);
+	}
 	/*
 	 * Returns the degree of this polynomial: the largest exponent whose coefficient is not 0.
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		return this.coefficients.length - 1;
 	}
 
 	/*
@@ -41,8 +54,10 @@ public class Polynomial {
 	 * @pre: n >= 0
 	 */
 	public double getCoefficient(int n) {
-		// TODO (Question 1): implement
-		return 0.0;
+		if (n > this.getDegree()) {
+			return 0.0;
+		}
+		return this.coefficients[n];
 	}
 
 	/*
