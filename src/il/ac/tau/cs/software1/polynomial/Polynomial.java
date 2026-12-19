@@ -90,8 +90,20 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newCoefficients = new double[Math.max(this.getDegree(), polynomial.getDegree()) + 1];
+
+		for (int i = 0; i <= Math.min(polynomial.getDegree(), this.getDegree()); i++) {
+			newCoefficients[i] = this.getCoefficient(i) + polynomial.getCoefficient(i);
+			}
+		
+		for (int i = Math.min(polynomial.getDegree(), this.getDegree()) + 1; i <= Math.max(polynomial.getDegree(), this.getDegree()); i++) {
+			if (i <= polynomial.getDegree()) {
+				newCoefficients[i] = polynomial.getCoefficient(i);
+			} else {
+				newCoefficients[i] = this.getCoefficient(i);
+			}
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
@@ -100,8 +112,11 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		// TODO (Question 3): implement
-		return null;
+		double[] newCoefficients = new double[this.coefficients.length];
+		for (int i = 0; i < this.coefficients.length; i++) {
+			newCoefficients[i] = this.coefficients[i] * a;
+		}
+		return new Polynomial(newCoefficients);
 	}
 
 	/*
