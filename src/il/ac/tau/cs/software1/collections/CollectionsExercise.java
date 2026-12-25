@@ -3,7 +3,10 @@ package il.ac.tau.cs.software1.collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.Collections;
 
 public class CollectionsExercise {
 
@@ -25,7 +28,7 @@ public class CollectionsExercise {
 				}
 
 				Map<String, Integer> stringCountMap = innerMap.get(key);
-				
+
 				// Iterate through each string in the set and update the count in the inner map
 				for (String value : valueSet) {
 					// Increment the count for the string in the inner map if it exists, otherwise initialize it to 1
@@ -56,7 +59,9 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		Comparator<Integer> wierdComparator = (a,b) -> Double.compare(Math.cos(a%p), Math.cos(b%p));
+		List<Integer> copyLst = new ArrayList<>(lst);
+		Collections.sort(copyLst, wierdComparator);
+		return copyLst;
 	}
 }
